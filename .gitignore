@@ -8,3 +8,7 @@ ipam-*.xml
 
 # Environment
 .vscode/*
+
+# Coverage 
+*.out
+*.html
