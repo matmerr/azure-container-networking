@@ -1,0 +1,21 @@
+pr: none
+trigger:
+  branches:
+    include:
+    - master
+jobs:
+- job: BuildAndTest
+  pool:
+    vmImage: 'Ubuntu-16.04'
+
+  steps:
+  - template: testing.yml
+  - task: CopyFiles@2
+    inputs:
+      sourceFolder: '$(modulePath)/output'
+      targetFolder: $(Build.ArtifactStagingDirectory)
+
+  - task: PublishBuildArtifacts@1
+    inputs:
+      artifactName: 'output'
+      pathtoPublish: '$(Build.ArtifactStagingDirectory)'
