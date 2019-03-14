@@ -53,18 +53,7 @@ jobs:
       # sudo -E env "PATH=$PATH" go test -v ./cns/restserver/ -coverprofile coverage-restserver.out
       set -o pipefail
       set -e
-      sudo -E env "PATH=$PATH" go test -v -covermode count -coverprofile=coverage.out \
-        ./ipam/ \
-        ./log/ \
-        ./netlink/ \
-        ./store/ \
-        ./telemetry/ \
-        ./cnm/network/ \
-        ./cni/ipam/ \
-        ./cns/ipamclient/ \
-        ./npm/iptm/ \
-        ./npm/ipsm/ \
-        ./npm 2>&1 | tee >(go-junit-report > report.xml) # 2>&1 | go-junit-report > report.xml
+      sudo -E env "PATH=$PATH" make test-all 2>&1 | tee >(go-junit-report > report.xml) # 2>&1 | go-junit-report > report.xml
       bash <(curl -s https://codecov.io/bash)
     workingDirectory: '$(modulePath)'
     displayName: 'RunTest'
