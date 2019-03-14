@@ -1,10 +1,13 @@
+pr:
+- master
+
 trigger:
   branches:
     include:
-    - azure-pipelines-*
+    - master
 
 jobs:
-- job: BuildAndTest
+- job: Test
   pool:
     vmImage: 'Ubuntu-16.04'
 
@@ -50,18 +53,7 @@ jobs:
       # sudo -E env "PATH=$PATH" go test -v ./cns/restserver/ -coverprofile coverage-restserver.out
       set -o pipefail
       set -e
-      sudo -E env "PATH=$PATH" go test -covermode count -coverprofile=coverage.out \
-        ./ipam/ \
-        ./log/ \
-        ./netlink/ \
-        ./store/ \
-        ./telemetry/ \
-        ./cnm/network/ \
-        ./cni/ipam/ \
-        ./cns/ipamclient/ \
-        ./npm/iptm/ \
-        ./npm/ipsm/ \
-        ./npm | tee >(go-junit-report > report.xml) # 2>&1 | go-junit-report > report.xml
+      sudo -E env "PATH=$PATH" make test-all 2>&1 | tee >(go-junit-report > report.xml)
       bash <(curl -s https://codecov.io/bash)
     workingDirectory: '$(modulePath)'
     displayName: 'RunTest'
@@ -72,20 +64,14 @@ jobs:
       testResultsFiles: $(System.DefaultWorkingDirectory)/**/report.xml
     condition: always()
 
-  - script: |
-      export GOOS=linux
-      sudo -E env "PATH=$PATH" make all-binaries
-      export GOOS=windows
-      sudo -E env "PATH=$PATH" make all-binaries
-    workingDirectory: '$(modulePath)'
-    displayName: 'Build'
-
   - task: CopyFiles@2
     inputs:
       sourceFolder: '$(modulePath)/output'
       targetFolder: $(Build.ArtifactStagingDirectory)
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
 
   - task: PublishBuildArtifacts@1
     inputs:
       artifactName: 'output'
       pathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
