@@ -239,7 +239,6 @@ func TestAddressSpaceUpdate(t *testing.T) {
 	if err == nil {
 		t.Errorf("Found addr32.")
 	}
-	t.Fatalf("TESTING FATAL, PLEASE REMOVE")
 }
 
 // Tests multiple wildcard address pool requests return separate pools.
