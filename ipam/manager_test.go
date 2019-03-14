@@ -275,6 +275,7 @@ func TestAddressPoolRequestsForSeparatePools(t *testing.T) {
 	if err != nil {
 		t.Errorf("ReleasePool failed, err:%v", err)
 	}
+	t.Fatalf("CI TEST POINT - FAIL HERE")
 }
 
 // Tests multiple identical address pool requests return the same pool and pools are referenced correctly.
