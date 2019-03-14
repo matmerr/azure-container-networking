@@ -280,7 +280,7 @@ endif
 # run all tests
 .PHONY: test-all
 test-all:
-	go test -coverprofile=coverage.out \
+	go test -v -covermode count -coverprofile=coverage.out \
         ./ipam/ \
         ./log/ \
         ./netlink/ \
@@ -291,4 +291,4 @@ test-all:
         ./cns/ipamclient/ \
         ./npm/iptm/ \
         ./npm/ipsm/ \
-        ./npm 
+        ./npm
