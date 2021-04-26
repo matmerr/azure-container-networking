@@ -20,7 +20,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v2
 
-      - name: Make NPM Image
+      - name: Make NPM image
         run: |
           VERSION=cyclonus make azure-npm-image
 
