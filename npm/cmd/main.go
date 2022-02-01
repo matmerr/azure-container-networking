@@ -3,9 +3,12 @@
 package main
 
 import (
+	"os"
+
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 	"github.com/spf13/viper"
+	"k8s.io/klog"
 )
 
 const (
@@ -21,6 +24,8 @@ var flagDefaults = map[string]string{
 var version string
 
 func main() {
+	klog.Infof("Starting with flags %+v", os.Args)
+
 	rootCmd := NewRootCmd()
 
 	if version != "" {

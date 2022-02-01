@@ -75,6 +75,8 @@ func newStartNPMCmd() *cobra.Command {
 				return fmt.Errorf("failed to load config with error: %w", err)
 			}
 
+			klog.Infof("All viper settings %+v", viper.AllSettings())
+
 			flags := npmconfig.Flags{
 				KubeConfigPath: viper.GetString(flagKubeConfigPath),
 			}
@@ -86,9 +88,9 @@ func newStartNPMCmd() *cobra.Command {
 	startNPMCmd.Flags().String(flagKubeConfigPath, flagDefaults[flagKubeConfigPath], "path to kubeconfig")
 
 	// The controlplane subcommand starts the NPM controller's controlplane component in the decomposed mode
-	startNPMCmd.AddCommand(newStartNPMControlplaneCmd())
+	//startNPMCmd.AddCommand(newStartNPMControlplaneCmd())
 	// The daemon subcommand starts the NPM controller's datapath component in the daemon mode
-	startNPMCmd.AddCommand(newStartNPMDaemonCmd())
+	//startNPMCmd.AddCommand(newStartNPMDaemonCmd())
 
 	return startNPMCmd
 }
