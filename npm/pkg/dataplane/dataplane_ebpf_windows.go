@@ -146,7 +146,7 @@ func GetRemoteLabelID(podname string) int {
 	}
 }
 
-func BuildCompartmentInfo(pm PodMetadata) (*CompartmentInfo, error) {
+func BuildCompartmentInfo(pm PodMetadata) *CompartmentInfo {
 	cmd := exec.Command("powershell", "-nologo", "-noprofile", "Get-hnsendpoint | Convertto-json -Depth 20")
 
 	out, err := cmd.CombinedOutput()
@@ -161,6 +161,8 @@ func BuildCompartmentInfo(pm PodMetadata) (*CompartmentInfo, error) {
 		EbpfRemoteLabelID: GetRemoteLabelID(pm.PodKey),
 	}
 
+	defer log.Printf("[ebpf] built comparmentinfo with %+v", compartmentinfo)
+
 	for _, ep := range eps {
 		if ep.IPAddress == pm.PodIP {
 
@@ -169,10 +171,11 @@ func BuildCompartmentInfo(pm PodMetadata) (*CompartmentInfo, error) {
 					compartmentinfo.CompartmentID = alloc.CompartmendID
 				}
 			}
-			return &compartmentinfo, nil
+			return &compartmentinfo
 		}
 	}
-	return &compartmentinfo, fmt.Errorf("no endpoint found with IP %s", pm.PodIP)
+	log.Printf("[ebpf] no endpoint found locally for: %+v", compartmentinfo)
+	return &compartmentinfo
 }
 
 // podkey = default/podname
@@ -241,13 +244,10 @@ func (e *EbpfDataplane) AddToSets(setMetadatas []*ipsets.IPSetMetadata, podMetad
 	e.Lock()
 	defer e.Unlock()
 	compartment := e.iptocompartment[podMetadata.PodIP]
+	log.Printf("[ebpf] Calling AddtoSets with pod metadata %+v", podMetadata)
 
 	if compartment == nil {
-		var err error
-		compartment, err = BuildCompartmentInfo(*podMetadata)
-		if err != nil {
-			log.Printf("[ebpf] failed to get local compartment with err %w", err)
-		}
+		compartment = BuildCompartmentInfo(*podMetadata)
 		log.Printf("[ebpf] AddToSets: Compartment ID:%d, %+v", compartment.CompartmentID, podMetadata)
 
 		e.iptocompartment[podMetadata.PodIP] = compartment
@@ -256,7 +256,12 @@ func (e *EbpfDataplane) AddToSets(setMetadatas []*ipsets.IPSetMetadata, podMetad
 		// uncomment this when ready
 		ebpf.AttachProgsToCompartment(compartment.CompartmentID)
 		if compartment.EbpfRemoteLabelID != 0 {
-			ebpf.UpdateIPCacheMap(compartment.PodMetadata.PodIP, compartment.EbpfRemoteLabelID)
+			updateresult := ebpf.UpdateIPCacheMap(compartment.PodMetadata.PodIP, compartment.EbpfRemoteLabelID)
+			if updateresult < 0 {
+				log.Printf("[ebpf] failed to update ip cache map for IP: %s, with ID: %d, to cache map", compartment.PodMetadata.PodIP, compartment.EbpfRemoteLabelID)
+			} else {
+				log.Printf("[ebpf] successfully added IP: %s, with ID: %d, to cache map", compartment.PodMetadata.PodIP, compartment.EbpfRemoteLabelID)
+			}
 		}
 	}
 	return nil
@@ -322,12 +327,13 @@ func (e *EbpfDataplane) UpdatePolicy(policies *policies.NPMNetworkPolicy) error 
 		"database",
 	}
 
-	policyID := map[string]int{
-		"frontendpolicy": 111,
-		"backendpolicy":  222,
-		"databasepolicy": 333,
-	}
-
+	/*
+		policyID := map[string]int{
+			"frontendpolicy": 111,
+			"backendpolicy":  222,
+			"databasepolicy": 333,
+		}
+	*/
 	ensureAllPodsExist := func() error {
 		for _, podname := range podnames {
 			_, err := e.GetCompartmentInfoFromPodname(podname)
@@ -339,16 +345,28 @@ func (e *EbpfDataplane) UpdatePolicy(policies *policies.NPMNetworkPolicy) error 
 		return nil
 	}
 
-	retrier := Retrier{Attempts: 20, Delay: 1 * time.Second}
-	retrier.Do(context.Background(), ensureAllPodsExist)
+	retrier := Retrier{Attempts: 5, Delay: 1 * time.Second}
+	err := retrier.Do(context.Background(), ensureAllPodsExist)
+	if err != nil {
+		return fmt.Errorf("[ebpf] failed to retry waiting for all pods with err %w", err)
+	}
 
-	frontendpod, _ := e.GetCompartmentInfoFromPodname("frontend")
+	frontendpod, err := e.GetCompartmentInfoFromPodname("frontend")
+	if err != nil {
+		log.Printf("frontend pod not found with err %v", err)
+	}
 	backendpod, _ := e.GetCompartmentInfoFromPodname("backend")
+	if err != nil {
+		log.Printf("backend pod not found with err %v", err)
+	}
 	databasepod, _ := e.GetCompartmentInfoFromPodname("database")
+	if err != nil {
+		log.Printf("database pod not found with err %v", err)
+	}
 
-	fmt.Printf("UpdatePolicy: frontend: %+v, backend: %+v\n", frontendpod, backendpod)
+	fmt.Printf("UpdatePolicy: frontend: %+v, backend: %+v, database %+v\n", frontendpod, backendpod, databasepod)
 
-	allowAll := 200
+	//allowAll := 200
 
 	// testscenario
 	// srcid = frontendid, dstid = backendid
@@ -356,12 +374,19 @@ func (e *EbpfDataplane) UpdatePolicy(policies *policies.NPMNetworkPolicy) error 
 	// "default:backend":  181,
 	// "default:database": 182,
 	if strings.Contains(policies.PolicyKey, "frontendpolicy") {
-		ebpf.Gupdate_comp_policy_map(allowAll, 443, policyID["frontendpolicy"], frontendpod.CompartmentID, ebpf.INGRESS, false) // allow ingress to frontend from anywhere on port 443
-		ebpf.Gupdate_comp_policy_map(allowAll, 53, policyID["frontendpolicy"], frontendpod.CompartmentID, ebpf.EGRESS, false)   // allow egress from frontend to anywhere on port 53
+		/*
+			if frontendpod != nil {
 
-		ebpf.Gupdate_comp_policy_map(backendpod.EbpfRemoteLabelID, 443, policyID["frontendpolicy"], frontendpod.CompartmentID, ebpf.EGRESS, false)      // allow egress from frontend to backend on port 443 (map above)
-		ebpf.Gupdate_comp_policy_map(frontendpod.EbpfRemoteLabelID, 443, policyID["frontendpolicy"], backendpod.EbpfRemoteLabelID, ebpf.INGRESS, false) // allow ingress from frontend to backend on port 443
+				ebpf.Gupdate_comp_policy_map(allowAll, 443, policyID["frontendpolicy"], frontendpod.CompartmentID, ebpf.INGRESS, false) // allow ingress to frontend from anywhere on port 443
+				ebpf.Gupdate_comp_policy_map(allowAll, 53, policyID["frontendpolicy"], frontendpod.CompartmentID, ebpf.EGRESS, false)   // allow egress from frontend to anywhere on port 53
 
+			}
+
+			if frontendpod != nil && backendpod != nil {
+				ebpf.Gupdate_comp_policy_map(backendpod.EbpfRemoteLabelID, 80, policyID["frontendpolicy"], frontendpod.CompartmentID, ebpf.EGRESS, false)  // allow egress from frontend to backend on port 443 (map above)
+				ebpf.Gupdate_comp_policy_map(frontendpod.EbpfRemoteLabelID, 80, policyID["frontendpolicy"], backendpod.CompartmentID, ebpf.INGRESS, false) // allow ingress from frontend to backend on port 443
+			}
+		*/
 	}
 
 	if strings.Contains(policies.PolicyKey, "backendpolicy") {
@@ -369,9 +394,12 @@ func (e *EbpfDataplane) UpdatePolicy(policies *policies.NPMNetworkPolicy) error 
 	}
 
 	if strings.Contains(policies.PolicyKey, "databasepolicy") {
-		ebpf.Gupdate_comp_policy_map(backendpod.EbpfRemoteLabelID, 80, policyID["databasepolicy"], databasepod.CompartmentID, ebpf.INGRESS, false) // allow ingress to frontend from anywhere on port 443
-		ebpf.Gupdate_comp_policy_map(databasepod.EbpfRemoteLabelID, 80, policyID["databasepolicy"], backendpod.CompartmentID, ebpf.EGRESS, false)  // allow ingress to frontend from anywhere on port 443
-
+		/*
+			if backendpod != nil && databasepod != nil {
+				ebpf.Gupdate_comp_policy_map(backendpod.EbpfRemoteLabelID, 80, policyID["databasepolicy"], databasepod.CompartmentID, ebpf.INGRESS, false) // allow ingress to frontend from anywhere on port 443
+				ebpf.Gupdate_comp_policy_map(databasepod.EbpfRemoteLabelID, 80, policyID["databasepolicy"], backendpod.CompartmentID, ebpf.EGRESS, false)  // allow ingress to frontend from anywhere on port 443
+			}
+		*/
 	}
 
 	return nil
