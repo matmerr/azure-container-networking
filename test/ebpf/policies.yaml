@@ -33,3 +33,25 @@ spec:
           matchLabels:
             role: backend
   egress: [] 
+---
+kind: NetworkPolicy
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: backendpolicy
+spec:
+  podSelector:
+    matchLabels:
+      role: backend
+  ingress:
+  - from:
+      - podSelector:
+          matchLabels:
+            role: frontend
+  egress:
+    - ports:
+      - port: 53  
+        protocol: UDP
+      - port: 53  
+        protocol: TCP
+    - to:
+      - podSelector: {} 
