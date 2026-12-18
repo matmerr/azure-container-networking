@@ -1,0 +1,115 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: npm-v3-agent
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: npm-v3-agent
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "namespaces", "nodes"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["networkpolicies"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: npm-v3-agent
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: npm-v3-agent
+subjects:
+  - kind: ServiceAccount
+    name: npm-v3-agent
+    namespace: kube-system
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: npm-v3-agent
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      app: npm-v3-agent
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 0
+  template:
+    metadata:
+      labels:
+        app: npm-v3-agent
+    spec:
+      serviceAccountName: npm-v3-agent
+      priorityClassName: system-node-critical
+      hostNetwork: true
+      hostPID: true
+      dnsPolicy: ClusterFirstWithHostNet
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - operator: Exists
+      containers:
+        - name: agent
+          image: npm-v3:dev
+          # This disposable kind manifest requires side-loading the image on every node.
+          imagePullPolicy: Never
+          args:
+            - --node-name=$(NODE_NAME)
+            - --dataplane=ebpf
+            - --pin-path=/sys/fs/bpf/npm-v3/v3
+            - --exclusive-pod-cidrs
+            - --netfilter-path
+            # This kind fixture uses kube-proxy iptables and routed, non-offloaded pod paths.
+            - --ebpf-netfilter-path
+            - --ebpf-service-proxy=iptables
+          env:
+            - name: KUBE_FEATURE_WatchListClient
+              value: "true"
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          securityContext:
+            privileged: true
+            readOnlyRootFilesystem: true
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+          readinessProbe:
+            httpGet:
+              host: 127.0.0.1
+              path: /readyz
+              port: 6060
+            periodSeconds: 2
+            timeoutSeconds: 1
+          volumeMounts:
+            # Host cgroups and bpffs expose kernel identity and pinned policy without CNI registration.
+            - name: cgroups
+              mountPath: /sys/fs/cgroup
+            - name: bpf
+              mountPath: /sys/fs/bpf
+            - name: state
+              mountPath: /run/npm-v3
+      volumes:
+        - name: cgroups
+          hostPath:
+            path: /sys/fs/cgroup
+            type: Directory
+        - name: bpf
+          # The kind demo first mounts this dedicated bpffs: mount -t bpf bpf /opt/npm-v3/bpf.
+          hostPath:
+            path: /opt/npm-v3/bpf
+            type: Directory
+        - name: state
+          hostPath:
+            path: /run/npm-v3
+            type: DirectoryOrCreate

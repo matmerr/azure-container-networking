@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!.kind/
+.kind/*
+!.kind/bin/
+.kind/bin/*
+!.kind/bin/npm-v3-agent

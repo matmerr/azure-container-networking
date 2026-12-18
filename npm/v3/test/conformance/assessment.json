@@ -1,0 +1,2217 @@
+{
+  "scope": "LEGACY MANUAL TCX API only (networkpolicy.Compile and Policy.Apply); excludes the current informer-driven agent; offline assessment; no live tests executed; not a conformance certification",
+  "upstream_version": "v0.3.1",
+  "upstream_revision": "7d2fd5c7173fa191f4f36082e6b394b010ee0b28",
+  "scenarios": [
+    {
+      "name": "CNPAdminTierEgressInlineCIDRPeers",
+      "description": "Tests support for egress traffic to CIDR peers using cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-egress-inline-cidr-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-inline-cidr-rules.go#L42",
+      "declared_subtests": [
+        {
+          "name": "Should support a 'deny-egress' rule policy for egress-cidr-peer",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-inline-cidr-rules.go#L44"
+        },
+        {
+          "name": "Should support an 'allow-egress' rule policy for egress-cidr-peer",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-inline-cidr-rules.go#L112"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.cidr",
+        "peer.namespace-selector",
+        "peer.pod-selector"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector",
+        "peer.pod-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "peer.cidr"
+      ]
+    },
+    {
+      "name": "CNPAdminTierEgressNamedPort",
+      "description": "Tests support for egress traffic on a named port using cluster network policy API based on a server and client model",
+      "channel": "experimental",
+      "features": [
+        "ClusterNetworkPolicy",
+        "ClusterNetworkPolicyNamedPorts"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-egress-tcp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-experimental-egress-rules.go#L42",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-egress' policy for named port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-experimental-egress-rules.go#L44"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector",
+        "port.named",
+        "protocol.tcp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector",
+        "port.named"
+      ],
+      "partial_or_unverified_requirements": [
+        "protocol.tcp"
+      ]
+    },
+    {
+      "name": "CNPAdminTierEgressNodePeers",
+      "description": "Tests support for egress traffic to node peers using cluster network policy API based on a server and client model",
+      "channel": "experimental",
+      "features": [
+        "ClusterNetworkPolicy",
+        "ClusterNetworkPolicyEgressNodePeers"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/experimental-egress-selector-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-experimental-egress-rules.go#L81",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-egress' rule policy for egress-node-peer",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-experimental-egress-rules.go#L85"
+        },
+        {
+          "name": "Should support a 'pass-egress' rule policy for egress-node-peer",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-experimental-egress-rules.go#L92"
+        },
+        {
+          "name": "Should support a 'deny-egress' rule policy for egress-node-peer",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-experimental-egress-rules.go#L99"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.cidr",
+        "peer.namespace-selector",
+        "peer.node-selector",
+        "peer.pod-selector",
+        "protocol.tcp",
+        "protocol.udp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector",
+        "peer.node-selector",
+        "peer.pod-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "peer.cidr",
+        "protocol.tcp",
+        "protocol.udp"
+      ]
+    },
+    {
+      "name": "CNPAdminTierEgressSCTP",
+      "description": "Tests support for egress traffic (SCTP protocol) using cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-egress-sctp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-sctp-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-egress' policy for SCTP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-sctp-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-egress' policy for SCTP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-sctp-rules.go#L55"
+        },
+        {
+          "name": "Should support an 'deny-egress' policy for SCTP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-sctp-rules.go#L69"
+        },
+        {
+          "name": "Should support a 'deny-egress' policy for SCTP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-sctp-rules.go#L90"
+        },
+        {
+          "name": "Should support an 'pass-egress' policy for SCTP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-sctp-rules.go#L104"
+        },
+        {
+          "name": "Should support a 'pass-egress' policy for SCTP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-sctp-rules.go#L125"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector",
+        "protocol.sctp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "protocol.sctp"
+      ]
+    },
+    {
+      "name": "CNPAdminTierEgressTCP",
+      "description": "Tests support for egress traffic (TCP protocol) using cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-egress-tcp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-tcp-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-egress' policy for TCP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-tcp-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-egress' policy for TCP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-tcp-rules.go#L54"
+        },
+        {
+          "name": "Should not affect ingress traffic when only egress rules are specified",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-tcp-rules.go#L68"
+        },
+        {
+          "name": "Should support an 'deny-egress' policy for TCP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-tcp-rules.go#L89"
+        },
+        {
+          "name": "Should support a 'deny-egress' policy for TCP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-tcp-rules.go#L110"
+        },
+        {
+          "name": "Should support an 'pass-egress' policy for TCP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-tcp-rules.go#L124"
+        },
+        {
+          "name": "Should support a 'pass-egress' policy for TCP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-tcp-rules.go#L145"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector",
+        "protocol.tcp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "protocol.tcp"
+      ]
+    },
+    {
+      "name": "CNPAdminTierEgressUDP",
+      "description": "Tests support for egress traffic (UDP protocol) using cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-egress-udp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-udp-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-egress' policy for UDP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-udp-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-egress' policy for UDP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-udp-rules.go#L55"
+        },
+        {
+          "name": "Should support an 'deny-egress' policy for UDP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-udp-rules.go#L69"
+        },
+        {
+          "name": "Should support a 'deny-egress' policy for UDP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-udp-rules.go#L90"
+        },
+        {
+          "name": "Should support an 'pass-egress' policy for UDP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-udp-rules.go#L104"
+        },
+        {
+          "name": "Should support a 'pass-egress' policy for UDP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-egress-udp-rules.go#L125"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector",
+        "protocol.udp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "protocol.udp"
+      ]
+    },
+    {
+      "name": "CNPAdminTierGress",
+      "description": "Tests support for combined ingress and egress traffic rules in the cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-gress-rules-combined.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-gress-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-gress' policy across different protocols",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-gress-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-gress' policy across different protocols at the specified ports",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-gress-rules.go#L71"
+        },
+        {
+          "name": "Should support an 'deny-gress' policy across different protocols",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-gress-rules.go#L131"
+        },
+        {
+          "name": "Should support a 'deny-gress' policy across different protocols at the specified ports",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-gress-rules.go#L171"
+        },
+        {
+          "name": "Should support an 'pass-gress' policy across different protocols",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-gress-rules.go#L231"
+        },
+        {
+          "name": "Should support a 'pass-gress' policy across different protocols at the specified ports",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-gress-rules.go#L279"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.admin",
+        "direction.egress",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "protocol.sctp",
+        "protocol.tcp",
+        "protocol.udp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.sctp",
+        "protocol.tcp",
+        "protocol.udp"
+      ]
+    },
+    {
+      "name": "CNPAdminTierIngressNamedPort",
+      "description": "Tests support for ingress traffic on a named port using cluster network policy API based on a server and client model",
+      "channel": "experimental",
+      "features": [
+        "ClusterNetworkPolicy",
+        "ClusterNetworkPolicyNamedPorts"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-ingress-udp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-experimental-ingress-rules.go#L35",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-ingress' policy for named port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-experimental-ingress-rules.go#L37"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "port.named",
+        "protocol.udp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "peer.namespace-selector",
+        "port.named"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.udp"
+      ]
+    },
+    {
+      "name": "CNPAdminTierIngressSCTP",
+      "description": "Tests support for ingress traffic (SCTP protocol) using cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-ingress-sctp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-sctp-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-ingress' policy for SCTP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-sctp-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-ingress' policy for SCTP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-sctp-rules.go#L54"
+        },
+        {
+          "name": "Should support an 'deny-ingress' policy for SCTP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-sctp-rules.go#L68"
+        },
+        {
+          "name": "Should support a 'deny-ingress' policy for SCTP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-sctp-rules.go#L89"
+        },
+        {
+          "name": "Should support an 'pass-ingress' policy for SCTP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-sctp-rules.go#L103"
+        },
+        {
+          "name": "Should support a 'pass-ingress' policy for SCTP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-sctp-rules.go#L124"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.admin",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "protocol.sctp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.admin",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.sctp"
+      ]
+    },
+    {
+      "name": "CNPAdminTierIngressTCP",
+      "description": "Tests support for ingress traffic (TCP protocol) using cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-ingress-tcp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-tcp-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-ingress' policy for TCP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-tcp-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-ingress' policy for TCP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-tcp-rules.go#L54"
+        },
+        {
+          "name": "Should not affect egress traffic when only ingress rules are specified",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-tcp-rules.go#L68"
+        },
+        {
+          "name": "Should support an 'deny-ingress' policy for TCP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-tcp-rules.go#L89"
+        },
+        {
+          "name": "Should support a 'deny-ingress' policy for TCP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-tcp-rules.go#L110"
+        },
+        {
+          "name": "Should support an 'pass-ingress' policy for TCP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-tcp-rules.go#L124"
+        },
+        {
+          "name": "Should support a 'pass-ingress' policy for TCP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-tcp-rules.go#L145"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "protocol.tcp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.tcp"
+      ]
+    },
+    {
+      "name": "CNPAdminTierIngressUDP",
+      "description": "Tests support for ingress traffic (UDP protocol) using cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-ingress-udp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-udp-rules.go#L40",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-ingress' policy for UDP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-udp-rules.go#L42"
+        },
+        {
+          "name": "Should support an 'allow-ingress' policy for UDP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-udp-rules.go#L55"
+        },
+        {
+          "name": "Should support an 'deny-ingress' policy for UDP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-udp-rules.go#L69"
+        },
+        {
+          "name": "Should support a 'deny-ingress' policy for UDP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-udp-rules.go#L90"
+        },
+        {
+          "name": "Should support an 'pass-ingress' policy for UDP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-udp-rules.go#L104"
+        },
+        {
+          "name": "Should support a 'pass-ingress' policy for UDP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-ingress-udp-rules.go#L125"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "protocol.udp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.udp"
+      ]
+    },
+    {
+      "name": "CNPAdminTierIntegration",
+      "description": "Tests integration support for gress traffic between admin CNP, NP and baseline CNP using PASS action based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/api_integration/standard-anp-np-banp.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-integration.go#L45",
+      "declared_subtests": [
+        {
+          "name": "Should Deny traffic from slytherin to gryffindor respecting admin CNP",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-integration.go#L47"
+        },
+        {
+          "name": "Should Deny traffic to slytherin from gryffindor respecting admin CNP",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-integration.go#L61"
+        },
+        {
+          "name": "Should support a 'pass-ingress' policy for admin CNP and respect the match for network policy",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-integration.go#L75"
+        },
+        {
+          "name": "Should support a 'pass-egress' policy for admin CNP and respect the match for network policy",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-integration.go#L95"
+        },
+        {
+          "name": "Should support a 'pass-ingress' policy for admin CNP and respect the match for baseline cluster network policy",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-integration.go#L115"
+        },
+        {
+          "name": "Should support a 'pass-egress' policy for admin CNP and respect the match for baseline cluster network policy",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-integration.go#L140"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "api.network-policy",
+        "automatic-reconciliation",
+        "cnp.action.deny",
+        "cnp.network-policy-interaction",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "peer.pod-selector"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.deny",
+        "cnp.network-policy-interaction",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector",
+        "peer.pod-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "api.network-policy",
+        "direction.ingress"
+      ]
+    },
+    {
+      "name": "CNPAdminTierPodSelector",
+      "description": "Tests support for pod selectors in the subject and peers of ClusterNetworkPolicy on Admin Tier, used alone and combined with namespace selectors, with Accept and Deny rules, a port-restricted rule, and pod label changes",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-pod-selector-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-pod-selector-rules.go#L42",
+      "declared_subtests": [
+        {
+          "name": "Should support pod selectors in egress peers",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-pod-selector-rules.go#L44"
+        },
+        {
+          "name": "Should support pod selectors in ingress peers",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-pod-selector-rules.go#L66"
+        },
+        {
+          "name": "Should support pod selectors in the subject",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-pod-selector-rules.go#L102"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "peer.pod-selector",
+        "protocol.tcp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector",
+        "peer.pod-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.tcp"
+      ]
+    },
+    {
+      "name": "CNPAdminTierPortRange",
+      "description": "Tests support for combined ingress and egress port range rules across protocols in ClusterNetworkPolicy on Admin Tier",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-port-range-rules-combined.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-port-range-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support egress port range rules across different protocols",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-port-range-rules.go#L41"
+        },
+        {
+          "name": "Should support ingress port range rules across different protocols",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-port-range-rules.go#L81"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.admin",
+        "direction.egress",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "port.range",
+        "protocol.sctp",
+        "protocol.tcp",
+        "protocol.udp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "port.range",
+        "protocol.sctp",
+        "protocol.tcp",
+        "protocol.udp"
+      ]
+    },
+    {
+      "name": "CNPAdminTierPriorityField",
+      "description": "Tests support for cluster network policy API's .spec.priority field based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-priority-field.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-priority.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should Deny traffic from slytherin to gryffindor respecting admin CNP",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-priority.go#L41"
+        },
+        {
+          "name": "Should Deny traffic to slytherin from gryffindor respecting admin CNP",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-priority.go#L55"
+        },
+        {
+          "name": "Should respect admin CNP priority field; thus passing both ingress and egress traffic over to baseline CNP",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-priority.go#L69"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "peer.pod-selector"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.action.pass",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector",
+        "peer.pod-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress"
+      ]
+    },
+    {
+      "name": "CNPAdminTierSamePriority",
+      "description": "Tests that ClusterNetworkPolicies in the Admin tier with the same priority are all applied, both when they share a subject with disjoint rules and when they reference the same peer from different subjects, in both ingress and egress directions",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/admin_tier/standard-same-priority.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-same-priority.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should deny traffic in both directions for each same-priority policy",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-same-priority.go#L57"
+        },
+        {
+          "name": "Should not apply one same-priority policy's rules to another policy's subject",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-same-priority.go#L78"
+        },
+        {
+          "name": "Should not affect traffic matching no same-priority policy",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/admin-network-policy-standard-same-priority.go#L97"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "protocol.tcp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.admin",
+        "direction.egress",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.tcp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierEgressInlineCIDRPeers",
+      "description": "Tests support for egress traffic to CIDR peers using baseline cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-egress-inline-cidr-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-inline-cidr-rules.go#L42",
+      "declared_subtests": [
+        {
+          "name": "Should support a 'deny-egress' rule policy for egress-cidr-peer",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-inline-cidr-rules.go#L43"
+        },
+        {
+          "name": "Should support an 'allow-egress' rule policy for egress-cidr-peer",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-inline-cidr-rules.go#L111"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.cidr",
+        "peer.namespace-selector",
+        "peer.pod-selector"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector",
+        "peer.pod-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "peer.cidr"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierEgressNamedPort",
+      "description": "Tests support for egress traffic on a named port using baseline cluster network policy API based on a server and client model",
+      "channel": "experimental",
+      "features": [
+        "ClusterNetworkPolicy",
+        "ClusterNetworkPolicyNamedPorts"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-egress-udp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-experimental-egress-rules.go#L42",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-egress' policy for named port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-experimental-egress-rules.go#L44"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector",
+        "port.named",
+        "protocol.udp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector",
+        "port.named"
+      ],
+      "partial_or_unverified_requirements": [
+        "protocol.udp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierEgressNodePeers",
+      "description": "Tests support for egress traffic to node peers using  baseline cluster network policy API based on a server and client model",
+      "channel": "experimental",
+      "features": [
+        "ClusterNetworkPolicy",
+        "ClusterNetworkPolicyEgressNodePeers"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/experimental-egress-selector-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-experimental-egress-rules.go#L81",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-egress' rule policy for egress-node-peer",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-experimental-egress-rules.go#L84"
+        },
+        {
+          "name": "Should support a 'deny-egress' rule policy for egress-node-peer",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-experimental-egress-rules.go#L94"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.cidr",
+        "peer.namespace-selector",
+        "peer.node-selector",
+        "port.range",
+        "protocol.tcp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector",
+        "peer.node-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "peer.cidr",
+        "port.range",
+        "protocol.tcp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierEgressSCTP",
+      "description": "Tests support for egress traffic (SCTP protocol) using baseline cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-egress-sctp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-sctp-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-egress' policy for SCTP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-sctp-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-egress' policy for SCTP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-sctp-rules.go#L55"
+        },
+        {
+          "name": "Should support an 'deny-egress' policy for SCTP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-sctp-rules.go#L69"
+        },
+        {
+          "name": "Should support a 'deny-egress' policy for SCTP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-sctp-rules.go#L90"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector",
+        "protocol.sctp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "protocol.sctp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierEgressTCP",
+      "description": "Tests support for egress traffic (TCP protocol) using baseline cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-egress-tcp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-tcp-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-egress' policy for TCP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-tcp-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-egress' policy for TCP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-tcp-rules.go#L54"
+        },
+        {
+          "name": "Should not affect ingress traffic when only egress rules are specified",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-tcp-rules.go#L68"
+        },
+        {
+          "name": "Should support an 'deny-egress' policy for TCP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-tcp-rules.go#L89"
+        },
+        {
+          "name": "Should support a 'deny-egress' policy for TCP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-tcp-rules.go#L110"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector",
+        "protocol.tcp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "protocol.tcp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierEgressUDP",
+      "description": "Tests support for egress traffic (UDP protocol) using baseline cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-egress-udp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-udp-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-egress' policy for UDP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-udp-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-egress' policy for UDP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-udp-rules.go#L55"
+        },
+        {
+          "name": "Should support an 'deny-egress' policy for UDP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-udp-rules.go#L69"
+        },
+        {
+          "name": "Should support a 'deny-egress' policy for UDP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-egress-udp-rules.go#L90"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector",
+        "protocol.udp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "protocol.udp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierGress",
+      "description": "Tests support for combined ingress and egress traffic rules in the baseline cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-gress-rules-combined.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-gress-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-gress' policy across different protocols",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-gress-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-gress' policy across different protocols at the specified ports",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-gress-rules.go#L71"
+        },
+        {
+          "name": "Should support an 'deny-gress' policy across different protocols",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-gress-rules.go#L131"
+        },
+        {
+          "name": "Should support a 'deny-gress' policy across different protocols at the specified ports",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-gress-rules.go#L171"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "protocol.sctp",
+        "protocol.tcp",
+        "protocol.udp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.sctp",
+        "protocol.tcp",
+        "protocol.udp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierIngressNamedPort",
+      "description": "Tests support for ingress traffic on a named port using baseline cluster network policy API based on a server and client model",
+      "channel": "experimental",
+      "features": [
+        "ClusterNetworkPolicy",
+        "ClusterNetworkPolicyNamedPorts"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-ingress-tcp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-experimental-ingress-rules.go#L41",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-ingress' policy for named port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-experimental-ingress-rules.go#L43"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "port.named",
+        "protocol.tcp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "peer.namespace-selector",
+        "port.named"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.tcp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierIngressSCTP",
+      "description": "Tests support for ingress traffic (SCTP protocol) using baseline cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-ingress-sctp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-sctp-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-ingress' policy for SCTP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-sctp-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-ingress' policy for SCTP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-sctp-rules.go#L54"
+        },
+        {
+          "name": "Should support an 'deny-ingress' policy for SCTP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-sctp-rules.go#L68"
+        },
+        {
+          "name": "Should support a 'deny-ingress' policy for SCTP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-sctp-rules.go#L89"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.baseline",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "protocol.sctp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.baseline",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.sctp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierIngressTCP",
+      "description": "Tests support for ingress traffic (TCP protocol) using baseline cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-ingress-tcp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-tcp-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-ingress' policy for TCP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-tcp-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-ingress' policy for TCP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-tcp-rules.go#L54"
+        },
+        {
+          "name": "Should not affect egress traffic when only ingress rules are specified",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-tcp-rules.go#L68"
+        },
+        {
+          "name": "Should support an 'deny-ingress' policy for TCP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-tcp-rules.go#L89"
+        },
+        {
+          "name": "Should support a 'deny-ingress' policy for TCP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-tcp-rules.go#L110"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "protocol.tcp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.tcp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierIngressUDP",
+      "description": "Tests support for ingress traffic (UDP protocol) using baseline cluster network policy API based on a server and client model",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-ingress-udp-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-udp-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support an 'allow-ingress' policy for UDP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-udp-rules.go#L41"
+        },
+        {
+          "name": "Should support an 'allow-ingress' policy for UDP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-udp-rules.go#L54"
+        },
+        {
+          "name": "Should support an 'deny-ingress' policy for UDP protocol; ensure rule ordering is respected",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-udp-rules.go#L68"
+        },
+        {
+          "name": "Should support a 'deny-ingress' policy for UDP protocol at the specified port",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-ingress-udp-rules.go#L89"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "protocol.udp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.udp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierPodSelector",
+      "description": "Tests support for pod selectors in the subject and peers of ClusterNetworkPolicy on Baseline Tier, used alone and combined with namespace selectors, with Accept and Deny rules, a port-restricted rule, and pod label changes",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-pod-selector-rules.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-pod-selector-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support pod selectors in egress peers",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-pod-selector-rules.go#L41"
+        },
+        {
+          "name": "Should support pod selectors in ingress peers",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-pod-selector-rules.go#L63"
+        },
+        {
+          "name": "Should support pod selectors in the subject",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-pod-selector-rules.go#L99"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "peer.pod-selector",
+        "protocol.tcp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector",
+        "peer.pod-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.tcp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierPortRange",
+      "description": "Tests support for combined ingress and egress port range rules across protocols in ClusterNetworkPolicy on Baseline Tier",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-port-range-rules-combined.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-port-range-rules.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should support egress port range rules across different protocols",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-port-range-rules.go#L41"
+        },
+        {
+          "name": "Should support ingress port range rules across different protocols",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-port-range-rules.go#L81"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "port.range",
+        "protocol.sctp",
+        "protocol.tcp",
+        "protocol.udp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.accept",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.protocol.sctp",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "port.range",
+        "protocol.sctp",
+        "protocol.tcp",
+        "protocol.udp"
+      ]
+    },
+    {
+      "name": "CNPBaselineTierSamePriority",
+      "description": "Tests that ClusterNetworkPolicies in the Baseline tier with the same priority are all applied, both when they share a subject with disjoint rules and when they reference the same peer from different subjects, in both ingress and egress directions",
+      "channel": "standard",
+      "features": [
+        "ClusterNetworkPolicy"
+      ],
+      "manifests": [
+        "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/base/baseline_tier/standard-same-priority.yaml"
+      ],
+      "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-same-priority.go#L39",
+      "declared_subtests": [
+        {
+          "name": "Should deny traffic in both directions for each same-priority policy",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-same-priority.go#L58"
+        },
+        {
+          "name": "Should not apply one same-priority policy's rules to another policy's subject",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-same-priority.go#L79"
+        },
+        {
+          "name": "Should not affect traffic matching no same-priority policy",
+          "source": "https://github.com/kubernetes-sigs/network-policy-api/blob/7d2fd5c7173fa191f4f36082e6b394b010ee0b28/conformance/tests/baseline-admin-network-policy-standard-same-priority.go#L98"
+        }
+      ],
+      "requirements": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "direction.ingress",
+        "peer.namespace-selector",
+        "protocol.tcp"
+      ],
+      "execution": "blocked",
+      "all_declared_subtests_execution": "not_run",
+      "implementation_blockers": [
+        "api.cluster-network-policy",
+        "automatic-reconciliation",
+        "cnp.action.deny",
+        "cnp.ordered-rules",
+        "cnp.priority",
+        "cnp.tier.baseline",
+        "direction.egress",
+        "peer.namespace-selector"
+      ],
+      "partial_or_unverified_requirements": [
+        "direction.ingress",
+        "protocol.tcp"
+      ]
+    }
+  ],
+  "declared_subtest_count": 112,
+  "features_without_registered_scenarios": null,
+  "compile_probes": [
+    {
+      "name": "ingress-default-deny",
+      "outcome": "accepted",
+      "rule_count": 0
+    },
+    {
+      "name": "allow-all-ingress",
+      "outcome": "accepted",
+      "rule_count": 1
+    },
+    {
+      "name": "tcp",
+      "outcome": "accepted",
+      "rule_count": 1
+    },
+    {
+      "name": "udp",
+      "outcome": "accepted",
+      "rule_count": 1
+    },
+    {
+      "name": "sctp",
+      "outcome": "rejected",
+      "reason": "unsupported protocol \"SCTP\"",
+      "rule_count": 0
+    },
+    {
+      "name": "port-range",
+      "outcome": "accepted",
+      "rule_count": 1
+    },
+    {
+      "name": "all-tcp-ports",
+      "outcome": "accepted",
+      "rule_count": 1
+    },
+    {
+      "name": "named-port",
+      "outcome": "rejected",
+      "reason": "ports must be numeric and between 1 and 65535",
+      "rule_count": 0
+    },
+    {
+      "name": "ipv4-exception",
+      "outcome": "accepted",
+      "rule_count": 1
+    },
+    {
+      "name": "pod-peer",
+      "outcome": "rejected",
+      "reason": "only ipBlock ingress peers are supported",
+      "rule_count": 0
+    },
+    {
+      "name": "namespace-peer",
+      "outcome": "rejected",
+      "reason": "only ipBlock ingress peers are supported",
+      "rule_count": 0
+    },
+    {
+      "name": "combined-peer",
+      "outcome": "rejected",
+      "reason": "only ipBlock ingress peers are supported",
+      "rule_count": 0
+    },
+    {
+      "name": "empty-peer",
+      "outcome": "rejected",
+      "reason": "only ipBlock ingress peers are supported",
+      "rule_count": 0
+    },
+    {
+      "name": "egress-default-deny",
+      "outcome": "rejected",
+      "reason": "only ingress policies are supported",
+      "rule_count": 0
+    },
+    {
+      "name": "default-policy-types",
+      "outcome": "accepted",
+      "rule_count": 1
+    },
+    {
+      "name": "typed-without-typemeta",
+      "outcome": "rejected",
+      "reason": "expected a networking.k8s.io/v1 NetworkPolicy",
+      "rule_count": 0
+    },
+    {
+      "name": "ipv6-target",
+      "outcome": "rejected",
+      "reason": "pod must have an IPv4 address, got \"fd00::1\"",
+      "rule_count": 0
+    }
+  ],
+  "core_network_policy_gaps": [
+    {
+      "id": "api.network-policy",
+      "status": "partial",
+      "detail": "Legacy Compile accepts typed NetworkPolicy snapshots; this manual API does not watch API objects or enforce automatically.",
+      "evidence": [
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "automatic-reconciliation",
+      "status": "missing",
+      "detail": "Legacy Compile/Apply are snapshot calls; this API provides no policy/pod/namespace lifecycle controller or stale-link cleanup.",
+      "evidence": [
+        "../../policy.go:Compile",
+        "../../attach_linux.go:Policy.Apply"
+      ]
+    },
+    {
+      "id": "direction.ingress",
+      "status": "partial",
+      "detail": "Single manually attached IPv4 ingress policy only; acceptance does not verify end-to-end semantics.",
+      "evidence": [
+        "../../policy.go:Compile",
+        "../../attach_linux.go:Policy.Apply"
+      ]
+    },
+    {
+      "id": "direction.egress",
+      "status": "missing",
+      "detail": "Egress policy rules and egress-only isolation are rejected.",
+      "evidence": [
+        "../../policy.go:Compile",
+        "probe:egress-default-deny"
+      ]
+    },
+    {
+      "id": "peer.pod-selector",
+      "status": "missing",
+      "detail": "Peer pod selectors, same-namespace semantics, empty peer {}, and label-driven membership are not implemented.",
+      "evidence": [
+        "../../policy.go:Compile",
+        "probe:pod-peer",
+        "probe:empty-peer"
+      ]
+    },
+    {
+      "id": "peer.namespace-selector",
+      "status": "missing",
+      "detail": "Namespace selectors, namespace+pod AND, and multiple-peer OR over dynamic identities are not implemented.",
+      "evidence": [
+        "../../policy.go:Compile",
+        "probe:namespace-peer",
+        "probe:combined-peer"
+      ]
+    },
+    {
+      "id": "peer.cidr",
+      "status": "partial",
+      "detail": "IPv4 ipBlock/except compile; IPv6, NAT-sensitive and cross-node behavior require further coverage.",
+      "evidence": [
+        "../../policy.go:Compile",
+        "probe:ipv4-exception"
+      ]
+    },
+    {
+      "id": "protocol.tcp",
+      "status": "partial",
+      "detail": "Numeric TCP ingress compiles and has local kernel tests; no complete live conformance coverage.",
+      "evidence": [
+        "../../bpf_linux_test.go",
+        "probe:tcp"
+      ]
+    },
+    {
+      "id": "protocol.udp",
+      "status": "partial",
+      "detail": "Numeric UDP ingress compiles and has local kernel tests; no complete live conformance coverage.",
+      "evidence": [
+        "../../bpf_linux_test.go",
+        "probe:udp"
+      ]
+    },
+    {
+      "id": "protocol.sctp",
+      "status": "conditional",
+      "detail": "SCTP port rules are rejected. Kubernetes SCTP support is conditional on platform support; upstream CNP SCTP scenarios remain blocked.",
+      "evidence": [
+        "../../policy.go:Compile",
+        "probe:sctp"
+      ]
+    },
+    {
+      "id": "port.range",
+      "status": "partial",
+      "detail": "Inclusive numeric TCP/UDP ingress ranges compile; no selector/egress/live suite coverage.",
+      "evidence": [
+        "../../policy.go:Compile",
+        "probe:port-range"
+      ]
+    },
+    {
+      "id": "port.named",
+      "status": "missing",
+      "detail": "Named port resolution per destination pod/protocol is rejected.",
+      "evidence": [
+        "../../policy.go:Compile",
+        "probe:named-port"
+      ]
+    },
+    {
+      "id": "isolation-and-defaults",
+      "status": "partial",
+      "detail": "Empty ingress and omitted/empty ports or from compile. This manual API has no controller for nonselection/default-allow and independent direction isolation.",
+      "evidence": [
+        "probe:ingress-default-deny",
+        "probe:allow-all-ingress",
+        "probe:all-tcp-ports",
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "additive-policy-union",
+      "status": "missing",
+      "detail": "Multiple policies must union without order dependence, including overlapping selectors; applying a second legacy policy replaces the first.",
+      "evidence": [
+        "../../attach_linux.go:Policy.Apply"
+      ]
+    },
+    {
+      "id": "ingress-egress-intersection",
+      "status": "missing",
+      "detail": "Allowed connections need both source egress and destination ingress permission.",
+      "evidence": [
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "stateful-replies",
+      "status": "missing",
+      "detail": "No conntrack/reply exemption for permitted outbound-initiated flows into an ingress-isolated pod.",
+      "evidence": [
+        "../../bpf_linux.go:programSpec"
+      ]
+    },
+    {
+      "id": "node-and-self-traffic",
+      "status": "missing",
+      "detail": "Required owning-node exceptions and self-traffic behavior are not implemented/verified.",
+      "evidence": [
+        "../../bpf_linux.go:programSpec"
+      ]
+    },
+    {
+      "id": "startup-isolation",
+      "status": "missing",
+      "detail": "Manual post-start attachment cannot isolate selected pods before containers/init containers run after policy handling.",
+      "evidence": [
+        "../../attach_linux.go:Policy.Apply"
+      ]
+    },
+    {
+      "id": "ipv6-and-dual-stack",
+      "status": "conditional",
+      "detail": "IPv6/dual-stack pods are rejected; any compliance statement must explicitly declare IPv4-only platform scope.",
+      "evidence": [
+        "../../policy.go:Compile",
+        "probe:ipv6-target"
+      ]
+    },
+    {
+      "id": "cross-node-and-services",
+      "status": "not_verified",
+      "detail": "Need same-node and cross-node new-flow TCP/UDP probes and documented service/DNAT behavior; NAT ordering is implementation-dependent.",
+      "evidence": [
+        "../../examples/kind/kind.yaml"
+      ]
+    },
+    {
+      "id": "api-defaulting",
+      "status": "partial",
+      "detail": "Omitted policyTypes/default TCP work for ingress snapshots; Compile unnecessarily requires TypeMeta on concrete typed objects.",
+      "evidence": [
+        "../../policy.go:Compile",
+        "probe:default-policy-types",
+        "probe:typed-without-typemeta"
+      ]
+    },
+    {
+      "id": "implementation-defined",
+      "status": "undefined",
+      "detail": "ICMP/ARP policy semantics, hostNetwork selection, established-flow policy changes and service/NAT ordering must be documented, not scored as universal requirements.",
+      "evidence": [
+        "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+      ]
+    }
+  ],
+  "cluster_network_policy_gaps": [
+    {
+      "id": "api.cluster-network-policy",
+      "status": "missing",
+      "detail": "The legacy manual API has no policy.networking.k8s.io/v1beta1 ClusterNetworkPolicy consumer. This is not a Cilium CRD.",
+      "evidence": [
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "cnp.tier.admin",
+      "status": "missing",
+      "detail": "Admin tier precedence is not implemented.",
+      "evidence": [
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "cnp.tier.baseline",
+      "status": "missing",
+      "detail": "Baseline tier fallback is not implemented.",
+      "evidence": [
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "cnp.priority",
+      "status": "missing",
+      "detail": "Priority ordering and same-priority conflict semantics are not implemented.",
+      "evidence": [
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "cnp.ordered-rules",
+      "status": "missing",
+      "detail": "First-match ordered CNP rules are not equivalent to additive NetworkPolicy allows.",
+      "evidence": [
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "cnp.action.accept",
+      "status": "missing",
+      "detail": "Tier-aware Accept is not implemented.",
+      "evidence": [
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "cnp.action.deny",
+      "status": "missing",
+      "detail": "Explicit tier-aware Deny is not implemented.",
+      "evidence": [
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "cnp.action.pass",
+      "status": "missing",
+      "detail": "Pass to subsequent policy evaluation is not implemented.",
+      "evidence": [
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "cnp.network-policy-interaction",
+      "status": "missing",
+      "detail": "Admin/NetworkPolicy/Baseline precedence and delegation are not implemented.",
+      "evidence": [
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "peer.node-selector",
+      "status": "missing",
+      "detail": "Node selectors and host-network peers are not implemented.",
+      "evidence": [
+        "../../policy.go:Compile"
+      ]
+    },
+    {
+      "id": "cnp.protocol.sctp",
+      "status": "missing",
+      "detail": "The all-features CNP suite requires SCTP scenarios; the legacy compiler rejects SCTP port rules. The core NetworkPolicy platform caveat does not exempt these suite cases.",
+      "evidence": [
+        "../../policy.go:Compile",
+        "probe:sctp"
+      ]
+    }
+  ]
+}

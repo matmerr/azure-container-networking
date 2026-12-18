@@ -1,0 +1,299 @@
+[
+  {
+    "id": "loopback-under-isolation",
+    "description": "Localhost remains reachable while external traffic is isolated.",
+    "category": "node-self-regression",
+    "policy_api": "networking.k8s.io/v1/NetworkPolicy",
+    "required_assertions": [
+      {
+        "id": "baseline",
+        "allowed": true
+      },
+      {
+        "id": "isolated-external-denied",
+        "allowed": false
+      },
+      {
+        "id": "loopback",
+        "allowed": true
+      },
+      {
+        "id": "pod-self-ip",
+        "allowed": true
+      }
+    ]
+  },
+  {
+    "id": "directional-isolation-and-deletion",
+    "description": "Independent ingress isolation permits replies; deleting the final selecting policy restores new flows.",
+    "category": "core-lifecycle",
+    "policy_api": "networking.k8s.io/v1/NetworkPolicy",
+    "required_assertions": [
+      {
+        "id": "baseline-tcp",
+        "allowed": true
+      },
+      {
+        "id": "baseline-udp",
+        "allowed": true
+      },
+      {
+        "id": "unlisted-egress-denied",
+        "allowed": false
+      },
+      {
+        "id": "allowed-tcp-reply",
+        "allowed": true
+      },
+      {
+        "id": "allowed-udp-reply",
+        "allowed": true
+      },
+      {
+        "id": "reverse-tcp-denied",
+        "allowed": false
+      },
+      {
+        "id": "reverse-udp-denied",
+        "allowed": false
+      },
+      {
+        "id": "revoked-denied",
+        "allowed": false
+      },
+      {
+        "id": "after-delete-egress-allowed",
+        "allowed": true
+      },
+      {
+        "id": "after-delete-ingress-allowed",
+        "allowed": true
+      }
+    ]
+  },
+  {
+    "id": "service-selected-backend",
+    "description": "Named target ports follow the actually selected same/cross-node backend and live peer labels.",
+    "category": "nat-platform-profile",
+    "policy_api": "networking.k8s.io/v1/NetworkPolicy",
+    "required_assertions": [
+      {
+        "id": "baseline",
+        "allowed": true
+      },
+      {
+        "id": "unlisted-egress-denied",
+        "allowed": false
+      },
+      {
+        "id": "named-local",
+        "allowed": true
+      },
+      {
+        "id": "named-remote",
+        "allowed": true
+      },
+      {
+        "id": "service-hairpin",
+        "allowed": true
+      },
+      {
+        "id": "selected-peer-denied",
+        "allowed": false
+      },
+      {
+        "id": "restored-peer",
+        "allowed": true
+      }
+    ]
+  },
+  {
+    "id": "selector-scope-and-updates",
+    "description": "Empty namespace selectors, namespace+pod AND, peer OR, and label updates change new-flow permission.",
+    "category": "core-lifecycle",
+    "policy_api": "networking.k8s.io/v1/NetworkPolicy",
+    "required_assertions": [
+      {
+        "id": "baseline",
+        "allowed": true
+      },
+      {
+        "id": "same-namespace-denied",
+        "allowed": false
+      },
+      {
+        "id": "all-namespaces-allowed",
+        "allowed": true
+      },
+      {
+        "id": "pod-label-denied",
+        "allowed": false
+      },
+      {
+        "id": "pod-restored",
+        "allowed": true
+      },
+      {
+        "id": "namespace-label-denied",
+        "allowed": false
+      },
+      {
+        "id": "peer-or-allowed",
+        "allowed": true
+      }
+    ]
+  },
+  {
+    "id": "port-ranges-and-default-tcp",
+    "description": "Inclusive range boundaries and omitted-protocol TCP default differ from UDP on a positively controlled listener.",
+    "category": "core-semantics",
+    "policy_api": "networking.k8s.io/v1/NetworkPolicy",
+    "required_assertions": [
+      {
+        "id": "baseline-outside",
+        "allowed": true
+      },
+      {
+        "id": "baseline-udp",
+        "allowed": true
+      },
+      {
+        "id": "range-below-denied",
+        "allowed": false
+      },
+      {
+        "id": "range-above-denied",
+        "allowed": false
+      },
+      {
+        "id": "range-low",
+        "allowed": true
+      },
+      {
+        "id": "range-high",
+        "allowed": true
+      },
+      {
+        "id": "default-tcp-allowed",
+        "allowed": true
+      },
+      {
+        "id": "default-udp-denied",
+        "allowed": false
+      }
+    ],
+    "administrative_denials": [
+      {
+        "assertion": "default-udp-denied",
+        "source_pod_key": "client",
+        "target_pod_key": "remote",
+        "port": 8080,
+        "allowed_udp_canary_port": 8081
+      }
+    ]
+  },
+  {
+    "id": "policy-union-and-removal",
+    "description": "Allow policies union independently of insertion order and deleting one preserves the other's permission.",
+    "category": "core-lifecycle",
+    "policy_api": "networking.k8s.io/v1/NetworkPolicy",
+    "required_assertions": [
+      {
+        "id": "baseline",
+        "allowed": true
+      },
+      {
+        "id": "unlisted-port-denied",
+        "allowed": false
+      },
+      {
+        "id": "first-allowed",
+        "allowed": true
+      },
+      {
+        "id": "second-allowed",
+        "allowed": true
+      },
+      {
+        "id": "removed-port-denied",
+        "allowed": false
+      },
+      {
+        "id": "remaining-port-allowed",
+        "allowed": true
+      },
+      {
+        "id": "reordered-first",
+        "allowed": true
+      },
+      {
+        "id": "reordered-second",
+        "allowed": true
+      }
+    ]
+  },
+  {
+    "id": "policy-recreation-same-name",
+    "description": "Recreating a policy with the same name but a new UID replaces its previous port permissions.",
+    "category": "core-lifecycle",
+    "policy_api": "networking.k8s.io/v1/NetworkPolicy",
+    "required_assertions": [
+      {
+        "id": "baseline",
+        "allowed": true
+      },
+      {
+        "id": "other-port-denied",
+        "allowed": false
+      },
+      {
+        "id": "old-port-allowed",
+        "allowed": true
+      },
+      {
+        "id": "after-delete-allowed",
+        "allowed": true
+      },
+      {
+        "id": "old-port-denied",
+        "allowed": false
+      },
+      {
+        "id": "new-port-allowed",
+        "allowed": true
+      }
+    ]
+  },
+  {
+    "id": "named-port-pod-rollout",
+    "description": "A new pod incarnation changes named target-port resolution without retaining the old numeric permission.",
+    "category": "nat-lifecycle-profile",
+    "policy_api": "networking.k8s.io/v1/NetworkPolicy",
+    "required_assertions": [
+      {
+        "id": "baseline-service",
+        "allowed": true
+      },
+      {
+        "id": "pre-rollout-other-port-denied",
+        "allowed": false
+      },
+      {
+        "id": "old-port-allowed",
+        "allowed": true
+      },
+      {
+        "id": "old-port-denied",
+        "allowed": false
+      },
+      {
+        "id": "rolled-service",
+        "allowed": true
+      },
+      {
+        "id": "new-port-allowed",
+        "allowed": true
+      }
+    ]
+  }
+]

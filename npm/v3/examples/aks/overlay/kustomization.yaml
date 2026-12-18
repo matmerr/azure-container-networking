@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../kind/base
+patches:
+  - target:
+      group: apps
+      version: v1
+      kind: DaemonSet
+      name: npm-v3-agent
+    patch: |-
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value:
+          kubernetes.azure.com/agentpool: npperf
+      - op: replace
+        path: /spec/template/spec/tolerations
+        value:
+          - key: npm-v3-perf
+            operator: Equal
+            value: "true"
+            effect: NoSchedule
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: IfNotPresent
+      - op: replace
+        path: /spec/template/spec/volumes/1/hostPath/path
+        value: /sys/fs/bpf

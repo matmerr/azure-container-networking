@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - target:
+      group: apps
+      version: v1
+      kind: DaemonSet
+      name: npm-v3-agent
+    patch: |-
+      apiVersion: apps/v1
+      kind: DaemonSet
+      metadata:
+        name: npm-v3-agent
+      spec:
+        template:
+          spec:
+            containers:
+              - name: agent
+                env:
+                  - name: GOMEMLIMIT
+                    value: 384MiB
+                resources:
+                  requests:
+                    memory: 512Mi
+                  limits:
+                    memory: 1Gi
